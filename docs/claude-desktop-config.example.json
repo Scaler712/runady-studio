@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "runady": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "/absolute/path/to/runady-studio/src/mcp/server.ts",
+        "--stdio"
+      ],
+      "env": {
+        "NEXT_PUBLIC_SUPABASE_URL": "https://your-project.supabase.co",
+        "NEXT_PUBLIC_SUPABASE_ANON_KEY": "your-anon-key",
+        "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+        "RUNADY_AUTH_TOKEN": "token-from-settings-connections"
+      }
+    }
+  }
+}

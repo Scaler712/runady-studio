@@ -1,0 +1,523 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
+  --font-cal: var(--font-cal);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* Type scale tracking — follows Inter's dynamic-metrics curve (tighter as size
+   grows). Applies to the text-* utilities; arbitrary sizes inherit the body
+   default below. */
+@theme {
+  --text-xs--letter-spacing: 0.005em;
+  --text-sm--letter-spacing: -0.004em;
+  --text-base--letter-spacing: -0.011em;
+  --text-lg--letter-spacing: -0.014em;
+  --text-xl--letter-spacing: -0.017em;
+  --text-2xl--letter-spacing: -0.019em;
+  --text-3xl--letter-spacing: -0.022em;
+  --text-4xl--letter-spacing: -0.024em;
+  --text-5xl--letter-spacing: -0.026em;
+  --text-2xl--line-height: 1.25;
+  --text-3xl--line-height: 1.2;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Backgrounds */
+  --background: #FCFCFC;
+  --foreground: #111111;
+  --card: #FFFFFF;
+  --card-foreground: #111111;
+  --popover: #FFFFFF;
+  --popover-foreground: #111111;
+
+  /* Primary = dark buttons */
+  --primary: #111111;
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary */
+  --secondary: #F9FAFB;
+  --secondary-foreground: #111111;
+
+  /* Muted */
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+
+  /* Accent */
+  --accent: #F9FAFB;
+  --accent-foreground: #111111;
+
+  /* Destructive */
+  --destructive: #DC2626;
+
+  /* Borders */
+  --border: rgba(34, 42, 53, 0.07);
+  --input: rgba(34, 42, 53, 0.07);
+  --ring: #C15F3C;
+
+  /* Charts */
+  --chart-1: #C15F3C;
+  --chart-2: #059669;
+  --chart-3: #3B82F6;
+  --chart-4: #8B5CF6;
+  --chart-5: #F59E0B;
+
+  /* Sidebar */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #C15F3C;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FDF3EF;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: rgba(34, 42, 53, 0.07);
+  --sidebar-ring: #C15F3C;
+
+  /* Brand */
+  --brand: #C15F3C;
+  --brand-hover: #A8502F;
+  --brand-light: #FDF3EF;
+
+  /* Shadows */
+  --shadow-card: 0px 1px 2px rgba(34,42,53,0.03), 0px 2px 4px rgba(34,42,53,0.02);
+  --shadow-card-hover: 0px 2px 4px rgba(34,42,53,0.04), 0px 4px 8px rgba(34,42,53,0.03);
+}
+
+/* Dark mode */
+.dark {
+  --background: #0A0A0A;
+  --foreground: #FAFAFA;
+  --card: #141414;
+  --card-foreground: #FAFAFA;
+  --popover: #141414;
+  --popover-foreground: #FAFAFA;
+  --primary: #C15F3C;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1A1A1A;
+  --secondary-foreground: #FAFAFA;
+  --muted: #1A1A1A;
+  --muted-foreground: #6B7280;
+  --accent: #1A1A1A;
+  --accent-foreground: #FAFAFA;
+  --destructive: #EF4444;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #C15F3C;
+  --chart-1: #C15F3C;
+  --chart-2: #10B981;
+  --chart-3: #60A5FA;
+  --chart-4: #A78BFA;
+  --chart-5: #FBBF24;
+  --sidebar: #141414;
+  --sidebar-foreground: #FAFAFA;
+  --sidebar-primary: #C15F3C;
+  --sidebar-primary-foreground: #FAFAFA;
+  --sidebar-accent: #1A1A1A;
+  --sidebar-accent-foreground: #FAFAFA;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #C15F3C;
+}
+
+/* Custom wizard theme variables */
+:root {
+  --wizard-purple: #C15F3C;
+  --wizard-purple-hover: #A8502F;
+  --wizard-bg: #0A0A0A;
+  --wizard-card-bg: #141414;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-weight: 400;
+    letter-spacing: -0.011em;
+    font-optical-sizing: auto;
+  }
+}
+
+/* Force the Inter Display optical cut regardless of computed size — for
+   marketing/hero headings only. */
+.font-display {
+  font-variation-settings: "opsz" 32;
+}
+
+/* CSS-only entrance for above-the-fold hero content — runs before hydration,
+   so the LCP headline paints immediately (unlike framer-motion, which keeps
+   elements at opacity 0 until the JS bundle hydrates). */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+/* Tabular Numbers */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Text Selection */
+::selection {
+  background: rgba(193, 95, 60, 0.15);
+  color: #111111;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 42, 53, 0.12);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 42, 53, 0.22);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 42, 53, 0.12) transparent;
+}
+
+/* Status Pulse Animation */
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+.pulse-active {
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+/* Force dark background ONLY on pane, all other layers transparent */
+.react-flow {
+  background-color: #0c0c0e !important;
+}
+.react-flow__renderer,
+.react-flow__container,
+.react-flow__viewport,
+.react-flow__nodes,
+.react-flow__edges,
+.react-flow__edge-labels,
+.react-flow__background {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.react-flow__pane {
+  background-color: #0c0c0e !important;
+}
+
+/* Subtle grain texture on canvas background only — using dot pattern */
+.react-flow__pane {
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(255,255,255,0.015) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(255,255,255,0.01) 1px, transparent 1px) !important;
+  background-size: 4px 4px, 6px 6px !important;
+  background-position: 0 0, 2px 2px !important;
+}
+
+/* Fix selection box and connection overlays — all transparent */
+.react-flow__selection,
+.react-flow__nodesselection,
+.react-flow__nodesselection-rect,
+.react-flow__connection,
+.react-flow__connection-line,
+.react-flow__connectionline {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Selection rectangle styling — just border, no fill */
+.react-flow__selection {
+  border: 1px dashed rgba(99, 102, 241, 0.5) !important;
+  background: rgba(99, 102, 241, 0.05) !important;
+}
+
+/* Enforce minimum node size — large square cards */
+/* Excludes panels and text notes which have their own sizing */
+.react-flow__node:not(.react-flow__node-panel):not(.react-flow__node-text_note) {
+  min-width: 420px !important;
+  min-height: 420px !important;
+}
+
+/* Handle labels — small, close to dot */
+.react-flow__handle.handle-with-label[data-label]::before {
+  content: attr(data-label);
+  position: absolute;
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-align: right;
+  pointer-events: none;
+  color: #555;
+  line-height: 1;
+}
+
+/* ReactFlow connector / handle overrides */
+.react-flow__handle {
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+/* Offset handles from node edge — 15px gap */
+.react-flow__handle-left {
+  left: -15px !important;
+}
+.react-flow__handle-right {
+  right: -15px !important;
+}
+.react-flow__handle.connecting {
+  border-color: #C15F3C !important;
+  box-shadow: 0 0 0 3px rgba(193, 95, 60, 0.2) !important;
+}
+.react-flow__edge path {
+  transition: stroke 0.15s ease, stroke-width 0.15s ease;
+}
+.react-flow__edgelabel-renderer {
+  pointer-events: none;
+}
+.react-flow__edgelabel-renderer > div {
+  pointer-events: all;
+}
+
+/* Subtle pulse for required-but-empty input slots */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.5s ease-in-out infinite;
+}
+
+/* Card hover accent (optional utility) */
+.card-hover-accent {
+  border-left: 3px solid transparent;
+  transition: border-color 200ms ease;
+}
+.card-hover-accent:hover {
+  border-left-color: #C15F3C;
+}
+
+/* ─── Workflow Config Panel — uniform sizing ─── */
+.workflow-config-panel {
+  color: #999;
+  font-size: 12px !important;
+  line-height: 1.4;
+}
+/* ALL text same size */
+.workflow-config-panel * {
+  font-size: 12px !important;
+}
+/* Tighter spacing */
+.workflow-config-panel .space-y-4 > * + *,
+.workflow-config-panel .space-y-3 > * + *,
+.workflow-config-panel .space-y-2 > * + * {
+  margin-top: 12px !important;
+}
+/* Inputs: 34px height, uniform style */
+.workflow-config-panel select,
+.workflow-config-panel input:not([type="checkbox"]):not([type="radio"]),
+.workflow-config-panel textarea {
+  background-color: #28282e !important;
+  border: none !important;
+  color: #ddd !important;
+  color-scheme: dark !important;
+  border-radius: 6px !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+.workflow-config-panel select option {
+  background-color: #28282e !important;
+  color: #ddd !important;
+}
+.workflow-config-panel textarea {
+  min-height: 50px !important;
+  height: auto !important;
+  padding: 8px 10px !important;
+}
+.workflow-config-panel select:focus,
+.workflow-config-panel input:focus,
+.workflow-config-panel textarea:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.3) !important;
+}
+/* Toggles */
+.workflow-config-panel [role="switch"] {
+  transform: scale(0.75);
+}
+.workflow-config-panel [role="switch"][data-state="checked"] {
+  background-color: #7c3aed !important;
+}
+.workflow-config-panel [role="switch"][data-state="unchecked"] {
+  background-color: #333 !important;
+}
+/* Checkboxes */
+.workflow-config-panel [role="checkbox"] {
+  transform: scale(0.85);
+  background-color: #28282e !important;
+  border-color: #444 !important;
+}
+.workflow-config-panel [role="checkbox"][data-state="checked"] {
+  background-color: #7c3aed !important;
+  border-color: #7c3aed !important;
+}
+/* ALL labels same style — not bold */
+.workflow-config-panel label,
+.workflow-config-panel span,
+.workflow-config-panel p {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #999 !important;
+}
+/* Dropdown content (Radix Select popover) — override config panel color */
+[data-radix-popper-content-wrapper] span,
+[data-radix-popper-content-wrapper] [role="option"] {
+  color: #e0e0e0 !important;
+  font-size: 13px !important;
+}
+[data-radix-popper-content-wrapper] [role="option"][data-disabled] {
+  color: #555 !important;
+}
+/* Section headers slightly lighter */
+.workflow-config-panel label {
+  color: #aaa !important;
+}
+/* Buttons */
+.workflow-config-panel button {
+  font-size: 11px !important;
+}
+/* Helper/description text: same size, just dimmer */
+.workflow-config-panel .text-muted-foreground,
+.workflow-config-panel .text-xs {
+  font-size: 11px !important;
+  color: #666 !important;
+  line-height: 1.4 !important;
+}
+/* Dividers */
+.workflow-config-panel hr,
+.workflow-config-panel [role="separator"] {
+  border-color: #333 !important;
+  margin: 10px 0 !important;
+}
+/* Placeholder */
+.workflow-config-panel ::placeholder {
+  color: #444 !important;
+  font-size: 11px !important;
+}
+
+/* Testimonial marquee */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.animate-marquee-left {
+  animation: marquee-left 60s linear infinite;
+}
+.animate-marquee-right {
+  animation: marquee-right 60s linear infinite;
+}
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* Dot grid background */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(34, 42, 53, 0.25) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Showcase video carousel */
+@keyframes showcase-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Chat node — force text selection over ReactFlow's default user-select:none */
+.chat-selectable,
+.chat-selectable * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  cursor: text;
+}
+
+/* Visible selection highlight (default ::selection is near-invisible on
+   our dark theme). */
+.chat-selectable ::selection,
+.chat-selectable::selection {
+  background: rgba(96, 165, 250, 0.45); /* blue-400 @ ~45% */
+  color: #fff;
+}
