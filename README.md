@@ -1,34 +1,88 @@
-# Runady
+<div align="center">
 
-Runady is an open-source studio for making UGC-style video and image ads with AI. You build a workflow on a visual canvas (script, character, voice, video model, lipsync, captions, export), run it, and keep the results in a library. It runs on your own machine or server, stores data in your own Supabase project, and uses your own AI provider keys.
+<h1>Runady</h1>
 
-![The workflow canvas with the Talking Head UGC Ad template](docs/media/canvas.jpg)
+<p><b>The free, open-source AI UGC ad studio that runs on your own keys.</b><br><br>
+Build an ad on a canvas: script, character, voice, video, lipsync, captions, export.<br>
+Press run, and the finished video lands in your library.</p>
 
-| Templates | Example AI UGC clips |
+<p>
+<a href="https://runady-kit.pages.dev"><b>Free step-by-step setup kit</b></a> &nbsp;·&nbsp;
+<a href="#setup-about-10-minutes">Quick start</a> &nbsp;·&nbsp;
+<a href="#connect-the-mcp-server">MCP server</a>
+</p>
+
+<sub>MIT licensed · self-hosted · your data in your own Supabase project</sub>
+
+</div>
+
+<br>
+
+<p align="center"><img src="docs/media/flow.jpg" alt="The Runady canvas with the Talking Head UGC Ad workflow: product brief, character sheet, script writer, voice, lipsync and the exported video" width="100%"><br><sub>The Talking Head UGC Ad template on the canvas, shown with an example character sheet and clip.</sub></p>
+
+## What it is
+
+Runady is a studio for making UGC-style video and image ads with AI. You drag blocks (called nodes) onto a canvas and join them up: script, character, voice, video model, lipsync, captions, export. Then you run it and keep the results in a library.
+
+It runs on your own machine or server, stores data in your own Supabase project, and uses your own AI provider keys. Billing is off by default, so every workspace has every feature.
+
+## Contents
+
+- [What is in the repo](#what-is-in-the-repo)
+- **Tour:** [The canvas](#the-canvas) · [Templates](#templates) · [Characters](#characters) · [Example clips](#example-clips)
+- **Install:** [Requirements](#requirements) · [Setup](#setup-about-10-minutes) · [Which keys do I need?](#which-keys-do-i-need)
+- **Reference:** [MCP server](#connect-the-mcp-server) · [Scheduled workflows](#scheduled-workflows) · [Scripts](#scripts) · [Project layout](#project-layout) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+
+## What is in the repo
+
+| | |
 | --- | --- |
-| ![Template library](docs/media/templates.jpg) | [![AI UGC example 1](docs/media/example-ugc-1.jpg)](public/showcase/showcase-01.mp4) [![AI UGC example 2](docs/media/example-ugc-2.jpg)](public/showcase/showcase-02.mp4) |
+| **Workflow canvas** (`/workflows`) | Drag-and-drop editor with 44 node types: text, LLM, image generation, video generation, lipsync, text to speech, upscale, captions, color grade, merge, export, webhook and more. Runs in the browser or on the server. |
+| **In-canvas agent** | A chat panel that builds and edits workflows for you from a brief. |
+| **Router** | Describe an ad in plain words and get a ready-to-run workflow plan. |
+| **Templates** (`/templates`) | 17 workflows: 5 starters and 12 ad-script frameworks. The editor toolbar also has 14 built-in starter pipelines. |
+| **Video and image tools** (`/videos`, `/images`, `/apps`, `/ai-ugc`) | Single-purpose generators for text to video, image to video, lipsync, face swap, background removal and upscaling. |
+| **Characters and voices** (`/influencers`, `/library`) | Reusable AI personas with reference images and cloned or library voices. |
+| **Brand Kit** (`/brand-kit`) | Brand research, products, colors and copy that workflows can read. |
+| **Library and history** (`/library`, `/history`) | Every generation, collections and assets. |
+| **Automations** (`/automations`) | Run workflows on a schedule (needs a cron caller, see [Scheduled workflows](#scheduled-workflows)). |
+| **Operators** (`/operators`) | Saved agent personas for the workspace. |
+| **Workspaces and team** (`/team`) | Multiple workspaces, invites and roles (owner, admin, editor, viewer). |
+| **Community** (`/community`) | Share results with other users of the same instance. |
+| **MCP server** (`src/mcp`) | 49 tools so Claude Desktop, Claude Code or any MCP client can generate media and run workflows. |
+| **Public mini-apps** (`/a/<token>`) | Publish a workflow as a shareable page. |
+| **Billing (optional, off by default)** | Stripe plans only turn on when you set `STRIPE_SECRET_KEY`. Without it the app runs in self-hosted mode and every workspace has every feature. |
 
-The two example clips are AI-generated (the people in them are not real). Click a still to play the video.
+## The canvas
 
-## Features
+Each node does one job and passes its result to the next. Open a template, change the brief, and run it.
 
-What is in this repository today:
+<p align="center"><img src="docs/media/canvas.jpg" alt="The workflow canvas with the Talking Head UGC Ad template" width="100%"><br><sub>The same template before a run: runner, product brief, actor image, script writer, voice, lipsync, export.</sub></p>
 
-- **Workflow canvas** (`/workflows`): drag-and-drop editor with 44 node types (text, LLM, image generation, video generation, lipsync, text to speech, upscale, captions, color grade, merge, export, webhook and more). Runs in the browser or on the server.
-- **In-canvas agent**: a chat panel that builds and edits workflows for you from a brief.
-- **Router**: describe an ad in plain words and get a ready-to-run workflow plan.
-- **Templates**: 17 workflows in the template library (`/templates`): 5 starters (Longform UGC Pipeline, Talking Head UGC Ad, Product Showcase 3 shot b-roll, Hook Tester with 5 hooks and one body, Founder Story Ad) plus 12 ad-script frameworks (PAS, AIDA, before/after, social proof, founder story, demo and others). The editor toolbar also has 14 built-in starter pipelines. `npx tsx scripts/test-templates.ts` checks every template against the node catalog, handles, model allow-lists and storable keys.
-- **Video and image tools** (`/videos`, `/images`, `/apps`, `/ai-ugc`): single-purpose generators for text to video, image to video, lipsync, face swap, background removal, upscaling.
-- **Characters and voices** (`/influencers`, `/library`): reusable AI personas with reference images and cloned or library voices.
-- **Brand Kit** (`/brand-kit`): brand research, products, colors and copy that workflows can read.
-- **Library and history** (`/library`, `/history`): every generation, collections, assets.
-- **Automations** (`/automations`): run workflows on a schedule (needs a cron caller, see below).
-- **Operators** (`/operators`): saved agent personas for the workspace.
-- **Workspaces and team** (`/team`): multiple workspaces, invites, roles (owner, admin, editor, viewer).
-- **Community** (`/community`): share results with other users of the same instance.
-- **MCP server** (`src/mcp`): 49 tools so Claude Desktop, Claude Code or any MCP client can generate media and run workflows.
-- **Public mini-apps** (`/a/<token>`): publish a workflow as a shareable page.
-- **Billing (optional, off by default)**: Stripe plans only turn on when you set `STRIPE_SECRET_KEY`. Without it the app runs in self-hosted mode and every workspace has every feature.
+## Templates
+
+The template library has 5 starters (Longform UGC Pipeline, Talking Head UGC Ad, Product Showcase 3 shot b-roll, Hook Tester with 5 hooks and one body, Founder Story Ad) and 12 ad-script frameworks (PAS, AIDA, before/after, social proof, founder story, demo and others).
+
+<p align="center"><img src="docs/media/templates.jpg" alt="The template library" width="100%"></p>
+
+`npx tsx scripts/test-templates.ts` checks every template against the node catalog, handles, model allow-lists and storable keys.
+
+## Characters
+
+Save a character once with its reference images and voice, then reuse it in every workflow so the same person shows up in every ad.
+
+<p align="center"><img src="docs/media/character-sheet.jpg" alt="An example AI character sheet: six views of the same woman, front, side and back" width="70%"><br><sub>An example AI character sheet. She is not a real person.</sub></p>
+
+## Example clips
+
+<table>
+<tr>
+<td width="50%"><a href="public/showcase/showcase-01.mp4"><img src="docs/media/example-ugc-1.jpg" alt="AI UGC example 1"></a></td>
+<td width="50%"><a href="public/showcase/showcase-02.mp4"><img src="docs/media/example-ugc-2.jpg" alt="AI UGC example 2"></a></td>
+</tr>
+</table>
+
+The two example clips are AI-generated (the people in them are not real). Click a still to open the video.
 
 ## Requirements
 
@@ -40,10 +94,12 @@ What is in this repository today:
 
 ## Setup (about 10 minutes)
 
+Want every step with copy-paste blocks? Use the [free setup kit](https://runady-kit.pages.dev).
+
 1. **Clone and install**
 
    ```bash
-   git clone <your fork url> runady-studio
+   git clone https://github.com/Scaler712/runady-studio.git
    cd runady-studio
    npm install
    ```
