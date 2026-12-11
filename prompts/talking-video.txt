@@ -1,0 +1,20 @@
+Casual realistic UGC phone video, one continuous take with no cuts, hyper-realistic iPhone front-camera look, [who she is and where she is, for example: a young woman talking to her phone from the driver's seat of a parked car].
+
+CHARACTER: the woman from @Image 1 throughout, used as character reference only. [Repeat her hair, skin, outfit and jewelry in one sentence.] Adult.
+
+ENVIRONMENT: the same place as @Image 1. [What is behind her and what the light is like.] Nothing in the background moves fast.
+
+VOICE: [age, accent, pitch and pace], talking quietly like she is telling a friend, not presenting.
+
+TIMELINE
+[00:00-00:04] She looks directly into the lens and speaks clearly to camera, face in frame the entire time. [One small gesture.] She says in English: {[your first line, about 15 words]}
+[00:04-00:09] Still looking into the lens, [one small gesture]. She says: {[your second line]}
+[00:09-00:14] [One small gesture], eyes back on the lens. She says: {[your third line]}
+[00:14-00:15] She holds eye contact, mouth closed.
+
+LIP SYNC: mouth shapes clearly form each word, lip-synced precisely, mouth closed when not speaking, natural blinks.
+PHYSICS: hair moves slightly with head turns and settles, fabric creases when she moves, hands have five fingers with natural weight and never pass through hair or clothing.
+CAMERA: fixed phone just below eye level, chest-up framing, no zoom, no pan, only tiny vibration when she shifts.
+LIGHTING: [the same light as the photo].
+STYLE: raw unedited phone video. no CGI sheen, no plastic skin, no airbrushing, no beauty filter, no warped hands, no extra fingers, no stiff movement, no bad lip sync, no jitter, no flicker, no studio lighting, no commercial color grading, no slow motion, no on-screen text, no captions, no logos, no voice drift.
+SOUND: quiet room tone. No music.

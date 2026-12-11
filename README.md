@@ -73,6 +73,8 @@ Save a character once with its reference images and voice, then reuse it in ever
 
 <p align="center"><img src="docs/media/character-sheet.jpg" alt="An example AI character sheet: six views of the same woman, front, side and back" width="70%"><br><sub>An example AI character sheet. She is not a real person.</sub></p>
 
+The prompts that made this creator are in [`prompts/`](prompts): the photo JSON, the six-panel sheet prompt and a one-take talking video prompt.
+
 ## Example clips
 
 <table>

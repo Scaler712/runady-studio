@@ -1,0 +1,102 @@
+{
+  "image_type": "Front-camera selfie video still of a young blonde woman sitting in the driver's seat of a parked car in daylight, caught mid-sentence, chest-up, looking into the lens.",
+  "aspect_ratio": "9:16",
+  "subject": {
+    "description": "One adult woman, 23, with very long straight blonde hair with brighter face-framing highlights and darker dirty-blonde roots, light sun-tanned skin and a round youthful face, sits in the driver's seat of a parked car in a cream crew-neck t-shirt with a small mustard graphic. The phone is propped on the dashboard in front of her and she is halfway through a word.",
+    "face": {
+      "shape": "Round-to-oval face with full soft cheeks, a short smooth jaw and a small rounded chin.",
+      "eyes": "Warm brown eyes, slightly hooded relaxed lids, medium natural lashes, one small windshield catchlight in each iris.",
+      "eyebrows": "Light brown, soft and fairly straight with a low arch, slightly uneven at the inner ends.",
+      "nose": "Small nose with a soft rounded tip and a faint pink flush across the bridge.",
+      "lips": "Natural pink medium-full lips, parted mid-word with the upper teeth just showing.",
+      "expression": "Mid-sentence, brows slightly raised, a small earnest half-smile, like she is telling a friend something.",
+      "makeup": "Almost bare: a little mascara and clear lip balm, natural flushed cheeks.",
+      "skin": "Light golden tan, faint freckles on the nose, pink flush on both cheeks, visible fine pores on the nose and forehead, slight shine on the forehead."
+    },
+    "hair": {
+      "color": "Golden blonde with brighter pale-blonde streaks around the face and darker dirty-blonde roots.",
+      "length": "Very long, past the chest.",
+      "texture": "Straight and fine in loose strand groups, slightly uneven at the ends.",
+      "hairstyle": "Loose with a center part, tucked behind neither ear.",
+      "placement": "Falls forward over both shoulders down the front of the t-shirt.",
+      "details": "A few flyaways at the crown catch the daylight from the windshield."
+    },
+    "clothing": {
+      "garment": "Cream off-white crew-neck short-sleeve cotton t-shirt.",
+      "pattern": "One small abstract mustard-yellow brush-stroke mark on the chest, no readable words.",
+      "fabric": "Soft mid-weight cotton jersey, matte, slight creasing at the armpits.",
+      "fit": "Relaxed regular fit, collar sitting flat, seat belt not worn because the car is parked."
+    },
+    "accessories": {
+      "earrings": "Tiny gold stud partly hidden by hair.",
+      "necklace": "Thin fine gold chain at the collar.",
+      "right_wrist": "Below the frame.",
+      "left_wrist": "Below the frame."
+    },
+    "pose": {
+      "body_position": "Seated upright in the driver's seat, shoulders square to the phone, leaning very slightly forward.",
+      "head_position": "Upright with a slight tilt to her left.",
+      "arms": "Both upper arms relaxed at her sides, forearms out of frame.",
+      "hands": "Both hands resting in her lap below the bottom edge of the frame.",
+      "gaze": "Directly into the phone lens."
+    }
+  },
+  "environment": {
+    "location": "Inside a parked ordinary car in a parking lot on a bright overcast afternoon.",
+    "walls": "Car side windows and door pillars on both sides.",
+    "ceiling": "Light grey fabric car headliner filling the top of the frame.",
+    "ceiling_lights": "A small dome light and the edge of a sun visor, switched off.",
+    "left_background": "Dark front seat headrest, seat belt hanging from the pillar and the side window showing a blurred parking lot.",
+    "right_background": "Passenger seat headrest and the rear seats, with the rear window showing blurred brick buildings.",
+    "floor": "Not visible.",
+    "background_character": "A normal slightly lived-in car interior with dark cloth seats."
+  },
+  "composition": {
+    "framing": "Top of frame shows the headliner above her head, bottom of frame at mid-chest, both shoulders fully inside the frame.",
+    "subject_placement": "Centered, face in the middle third.",
+    "camera_angle": "Phone propped on the dashboard just below eye level, tilted up slightly, level horizon.",
+    "camera_distance": "About 60 centimeters.",
+    "perspective": "Mild front-camera wide angle, natural face proportions.",
+    "depth_of_field": "Face and hair sharp, rear seats and windows softly out of focus.",
+    "headroom": "A band of grey headliner above the head."
+  },
+  "lighting": {
+    "source": "Soft daylight through the windshield, weaker daylight through the side windows.",
+    "direction": "From the front and slightly above.",
+    "quality": "Soft and even because of the overcast sky.",
+    "highlights": "Gentle shine on the forehead, nose and the bright front strands of hair.",
+    "shadows": "Soft shadow under the chin and darker tones in the back of the car.",
+    "white_balance": "Neutral daylight, cream shirt reads warm white.",
+    "exposure": "Metered for the face, rear window slightly bright but not blown out."
+  },
+  "camera_settings": {
+    "device": "Smartphone front camera.",
+    "focal_length_equivalent": "About 24mm equivalent.",
+    "capture_style": "Frame from a casual talking video recorded on a propped phone.",
+    "sharpness": "Focus on the eyes, slight softness at the frame edges.",
+    "dynamic_range": "Ordinary phone range, some loss of detail in the dark seats.",
+    "image_texture": "Light phone video noise in the shadows, no beauty smoothing."
+  },
+  "color_grading": {
+    "style": "Unedited phone video look.",
+    "palette": "Cream shirt, golden blonde hair, grey headliner, dark seats, muted red-brown outside.",
+    "contrast": "Moderate.",
+    "saturation": "Natural skin and hair, muted background.",
+    "processing": "No filter, natural edges and skin gradients."
+  },
+  "negative_prompt": [
+    "On-screen text, captions, buttons, interface overlays",
+    "Watermarks, logos, readable words on the shirt",
+    "CGI, illustration, cartoon or doll-like rendering",
+    "Plastic airbrushed skin, heavy makeup, glam styling",
+    "Child or teenage appearance, distorted proportions",
+    "Hands in frame, extra fingers, phone visible in hand",
+    "Mirror selfie, side angle or cropped head",
+    "Black top, hoodie, tank top or printed text",
+    "Closed mouth, wide grin, frown or eyes closed",
+    "Product, bottle or any object in frame",
+    "Night, hard flash, colored light, strong sun patches",
+    "Bedroom, studio, street or luxury car interior",
+    "Heavy HDR, oversharpening, beauty filter, portrait blur"
+  ]
+}
